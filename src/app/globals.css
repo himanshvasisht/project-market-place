@@ -1,26 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg: #f4f2ee;
+  --color-surface: #ffffff;
+  --color-surface-muted: #ebe7df;
+  --color-text-primary: #191816;
+  --color-text-secondary: #5f5a52;
+  --color-text-muted: #8f877c;
+  --color-border: #dad4c9;
+  --color-accent: #191816;
+  --color-accent-hover: #34312c;
+  --color-badge-sale: #b8613f;
+  --color-success: #1d9e75;
+  --color-danger: #c04848;
+  --color-warning: #ba7517;
+  --font-body: 'Manrope', sans-serif;
+  --font-display: 'Fraunces', serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  background: radial-gradient(circle at 20% -10%, #fffcf5 0%, #f4f2ee 52%, #f0ede8 100%);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
 }
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+a,
+button {
+  transition: all 0.2s ease;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(10,10,10,0.3); }
+  70% { box-shadow: 0 0 0 8px rgba(10,10,10,0); }
+  100% { box-shadow: 0 0 0 0 rgba(10,10,10,0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes drift {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0eee9 25%, #e8e4da 50%, #f0eee9 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+.marquee-track { animation: marquee 28s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+.cart-pulse { animation: cartPulse 0.3s ease; }
+.check-path { stroke-dasharray: 100; stroke-dashoffset: 100; animation: drawCheck 0.4s ease 0.3s forwards; }
+.spinner { animation: spin 1.2s linear infinite; }
+.pulse-dot { animation: pulseRing 1.8s ease infinite; }
+.fade-up { animation: fadeUp 0.5s ease forwards; }
+.fade-in { animation: fadeIn 0.6s ease forwards; }
+.toast-enter { animation: toastIn 0.3s ease forwards; }
+.float-drift { animation: drift 5s ease-in-out infinite; }
+
+.card-img-secondary { opacity: 0; transition: opacity 0.3s ease; }
+.product-card:hover .card-img-secondary { opacity: 1; }
+.product-card:hover .card-img-primary { opacity: 0; }
+
+.section-shell {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.glass-strip {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.section-pad {
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.section-pad-tight {
+  padding-block: clamp(3.25rem, 7vw, 5.25rem);
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal="scale"] {
+  transform: scale(0.96);
+}
+
+[data-reveal="scale"].is-visible {
+  transform: scale(1);
+}
+
+.delay-1 { --reveal-delay: 90ms; }
+.delay-2 { --reveal-delay: 160ms; }
+.delay-3 { --reveal-delay: 240ms; }
+.delay-4 { --reveal-delay: 320ms; }
+.delay-5 { --reveal-delay: 400ms; }
